@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Embedding 3D Visualizer — Datasets</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Three.js local files -->
+  <script src="/static/libs/three.min.js"></script>
+  <script src="/static/libs/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- Left slide-in panel -->
+  <div id="left-panel" class="panel">
+    <div class="panel-header">
+      <h2>Text Embedding Visualizer</h2>
+    </div>
+    
+    <div class="panel-content">
+      <!-- Dataset Management Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="datasets">
+          <span>Dataset Management</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="datasets-section">
+          <div id="datasets"></div>
+          <form id="new-ds-form" class="form-group">
+            <label for="ds-name">Create New Dataset</label>
+            <input id="ds-name" placeholder="Enter dataset name" />
+            <button type="submit">Create Dataset</button>
+          </form>
+          <button id="btn-delete-ds" class="danger" title="Delete selected dataset">Delete Selected Dataset</button>
+          
+          <div class="stats-display">
+            <strong>Chunks:</strong> <span id="chunk-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Ingestion Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="ingestion">
+          <span>Data Ingestion</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="ingestion-section">
+          <div class="form-group">
+            <label for="pdf-file">Upload PDF Document</label>
+            <input type="file" id="pdf-file" accept="application/pdf" />
+            <button id="btn-upload">Upload PDF</button>
+          </div>
+          
+          <div class="form-group">
+            <label for="manual-text">Add Text Manually</label>
+            <textarea id="manual-text" rows="4" placeholder="Paste or type your text here…"></textarea>
+            <button id="btn-add-text">Add Text</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="processing">
+          <span>Processing & Analysis</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="processing-section">
+          <button id="btn-build">Build Embeddings & Visualization</button>
+          <button id="btn-reset-colors">Reset Colors</button>
+        </div>
+      </div>
+
+      <!-- Files Management Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="files">
+          <span>Saved Files</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="files-section">
+          <div id="files-list"></div>
+        </div>
+      </div>
+
+      <!-- Visualization Controls Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="visualization">
+          <span>Visualization Controls</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="visualization-section">
+          <div class="form-group">
+            <label for="color-mode">Color Mode</label>
+            <select id="color-mode">
+              <option value="vibrant" selected>Vibrant</option>
+              <option value="cluster">Cluster</option>
+            </select>
+          </div>
+          
+          <div id="cluster-controls" class="form-group">
+            <label for="cluster-k">Number of Clusters (k)</label>
+            <div class="cluster-controls-group">
+              <input id="cluster-k" type="number" min="2" max="64" step="1" value="8" />
+              <button id="btn-cluster">Compute Clusters</button>
+            </div>
+          </div>
+          <div id="cluster-legend"></div>
+        </div>
+      </div>
+
+      <!-- Advanced Actions Section -->
+      <div class="panel-section">
+        <button class="section-header" data-section="advanced">
+          <span>Advanced Actions</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="section-content" id="advanced-section">
+          <button id="btn-remove-matches" class="danger">Remove Query Matches</button>
+          <button id="btn-clear-artifacts" class="danger">Clear All Artifacts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-center overlay -->
+  <div id="top-overlay">
+    <input id="query-box" placeholder="Type query (placeholder)…" />
+    <button id="btn-fullscreen" title="Toggle Fullscreen">⛶</button>
+    <button id="btn-panel" title="Toggle Left Panel">☰</button>
+  </div>
+
+  <!-- 3D world -->
+  <div id="three-root"></div>
+  <div id="tooltip" class="tooltip"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
