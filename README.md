@@ -2,6 +2,9 @@
 
 A powerful web-based tool for visualizing and exploring text embeddings in 2D and 3D space. This application allows you to upload documents, generate embeddings, perform clustering, and interactively explore the semantic relationships between text chunks.
 
+<img width="1322" height="738" alt="image" src="https://github.com/user-attachments/assets/75f4ad19-5b8a-48a7-99b0-71ab9e40a368" />
+
+
 ## Features
 
 - **Document Processing**: Upload and process various document formats (PDF, text files)
